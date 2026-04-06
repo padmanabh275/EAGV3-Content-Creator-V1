@@ -1,0 +1,12 @@
+---
+description: Use conda env torch_env for all Python in this repo
+globs: server/**/*.py,server/**/*.txt,server/**/*.ps1
+---
+
+For this workspace, run Python tooling only inside `torch_env`:
+
+- Use `conda activate torch_env` first, then `python` / `pip` / `uvicorn` for `server/`.
+- Do not use global `python` or `pip` for `server/` without activating `torch_env`.
+- See [server/README.md](server/README.md) and repo [README.md](README.md).
+
+The Chrome extension under `extension/` uses Node/npm separately; `torch_env` applies to Python only.

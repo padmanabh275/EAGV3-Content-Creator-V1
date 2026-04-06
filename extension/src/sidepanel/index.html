@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Content Creator Helper</title>
+    <link rel="stylesheet" href="./sidepanel.css" />
+  </head>
+  <body>
+    <header class="header">
+      <h1>Content Creator Helper</h1>
+      <p class="disclaimer">
+        Page suggestions come from this tab’s text and metadata. With the backend enabled, you also see
+        <strong>team trending</strong> hashtags aggregated from recent analyses logged by this API.
+      </p>
+      <div class="actions">
+        <button type="button" id="analyze" class="btn primary">Analyze this tab</button>
+        <button type="button" id="regenerate" class="btn ghost" title="Fresh angles, higher creativity">
+          Regenerate
+        </button>
+        <a class="link" id="open-options" href="#">Options</a>
+        <a class="link" id="open-dashboard" href="#" title="Premium analytics (same origin as backend)">Dashboard</a>
+      </div>
+      <p class="kbd-hint muted small">
+        Shortcut: <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>U</kbd> (Mac: <kbd>⌘</kbd><kbd>⇧</kbd><kbd>U</kbd>) opens the
+        panel and analyzes — customize under
+        <code>chrome://extensions/shortcuts</code>.
+      </p>
+      <p id="offline" class="offline" hidden>You are offline — connect to run analysis.</p>
+    </header>
+
+    <div id="status" class="status" hidden></div>
+
+    <section id="trending-section" class="card trending-card" hidden>
+      <div class="card-head">
+        <h2>Team trending hashtags</h2>
+        <button type="button" class="btn ghost sm" id="refresh-trending" title="Reload from backend">Refresh</button>
+      </div>
+      <p id="trending-hint" class="muted small">
+        From your connected backend: most-used tags across recent extension analyses.
+      </p>
+      <p id="trending-status" class="muted small" hidden></p>
+      <ul id="trending-list" class="trending-list"></ul>
+    </section>
+
+    <section id="recent-section" class="card recent-card">
+      <div class="card-head">
+        <h2>Recent analyses</h2>
+        <button type="button" class="btn ghost sm" id="clear-recent" title="Clear saved snapshots">Clear</button>
+      </div>
+      <p class="muted small">Tap an item to reload that result. Set a <strong>platform preset</strong> in Options for channel-specific prompts.</p>
+      <ul id="recent-list" class="recent-list"></ul>
+    </section>
+
+    <main id="main" hidden>
+      <section class="card">
+        <h2>Page</h2>
+        <p id="page-title" class="muted"></p>
+        <p id="page-url" class="url"></p>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>Hashtags</h2>
+          <button type="button" class="btn ghost sm" id="copy-hashtags">Copy</button>
+        </div>
+        <ul id="hashtags" class="tags"></ul>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>Keywords</h2>
+          <button type="button" class="btn ghost sm" id="copy-keywords">Copy</button>
+        </div>
+        <ul id="keywords" class="kw"></ul>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>SEO tips</h2>
+          <button type="button" class="btn ghost sm" id="copy-seo">Copy</button>
+        </div>
+        <ul id="seo" class="tips"></ul>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>Post workflow</h2>
+          <button type="button" class="btn ghost sm" id="copy-caption">Copy caption</button>
+        </div>
+        <p class="muted small">Check off reminders before publishing; caption is title + hashtags for quick paste.</p>
+        <ul id="post-checklist" class="post-checklist"></ul>
+        <p class="caption-label muted small">Preview</p>
+        <pre id="caption-preview" class="caption-preview"></pre>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>Export</h2>
+          <button type="button" class="btn ghost sm" id="export-csv">Download CSV</button>
+        </div>
+        <p class="muted small">Exports hashtags, keywords, and SEO tips for spreadsheets.</p>
+      </section>
+    </main>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

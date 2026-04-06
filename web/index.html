@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Content Creator Helper</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <h1>Content Creator Helper</h1>
+      <p class="tagline">
+        Chrome extension for hashtags, keywords, and SEO tips from any page — BYOK OpenAI or a secure backend for
+        premium teams.
+      </p>
+      <nav class="nav">
+        <a class="btn" href="./dashboard.html">Analytics dashboard</a>
+        <a class="btn ghost" href="/docs" target="_blank" rel="noopener">API docs</a>
+      </nav>
+    </header>
+
+    <section class="grid">
+      <article class="card">
+        <h2>Extension</h2>
+        <p>Side panel analyzes the active tab (title, meta, headings, text). Optional “brand voice” steers the model.</p>
+      </article>
+      <article class="card">
+        <h2>Free vs premium</h2>
+        <p>
+          Free: BYOK OpenAI with a local daily cap. Premium: backend proxy, higher rate limits, server-side analytics,
+          Stripe billing hooks, and OAuth stubs for Meta / X.
+        </p>
+      </article>
+      <article class="card">
+        <h2>Data</h2>
+        <p>
+          Suggestions are from page content — not live “trending” unless you plug in trend APIs. Server logs minimal
+          analytics when you use the backend (URL, title, counts).
+        </p>
+      </article>
+    </section>
+
+    <footer class="footer">
+      <p>Load the unpacked extension from <code>extension/dist</code> after <code>npm run build</code>.</p>
+    </footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

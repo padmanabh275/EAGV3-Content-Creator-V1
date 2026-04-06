@@ -1,0 +1,106 @@
+:root {
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+  color: #202124;
+  background: #f8f9fb;
+}
+
+body {
+  max-width: 640px;
+  margin: 24px auto;
+  padding: 0 16px 48px;
+}
+
+h1 {
+  font-size: 1.4rem;
+}
+
+.lead {
+  color: #5f6368;
+}
+
+fieldset {
+  border: 1px solid #dadce0;
+  border-radius: 8px;
+  padding: 16px;
+  margin: 16px 0;
+  background: #fff;
+}
+
+legend {
+  padding: 0 6px;
+  font-weight: 600;
+}
+
+label {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+input[type="password"],
+input[type="text"],
+input[type="url"],
+textarea {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 8px 10px;
+  border: 1px solid #dadce0;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 88px;
+}
+
+label.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+label.check input {
+  width: auto;
+}
+
+.hint {
+  font-size: 13px;
+  color: #5f6368;
+}
+
+.btn {
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid #dadce0;
+  background: #fff;
+  cursor: pointer;
+  font-size: 14px;
+  margin-right: 8px;
+  margin-top: 8px;
+}
+
+.btn.primary {
+  background: #1a73e8;
+  color: #fff;
+  border-color: #1a73e8;
+  font-weight: 600;
+}
+
+.btn.secondary {
+  background: #fff;
+}
+
+.msg {
+  padding: 10px;
+  border-radius: 6px;
+  background: #e8f0fe;
+  color: #174ea6;
+}
+
+.msg.err {
+  background: #fce8e6;
+  color: #c5221f;
+}

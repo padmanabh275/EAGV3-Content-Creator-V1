@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Analytics — Content Creator Helper</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <header class="bar">
+      <a href="./index.html" class="back">← Home</a>
+      <h1>Premium analytics</h1>
+      <p class="hint">
+        Uses the same <code>Bearer</code> token as the extension backend options. If <code>CCH_PREMIUM_TOKENS</code> is
+        set on the server, your token must be listed.
+      </p>
+    </header>
+
+    <section class="panel">
+      <label>
+        Bearer token
+        <input type="password" id="token" autocomplete="off" placeholder="paste token" />
+      </label>
+      <button type="button" id="load" class="btn">Load events</button>
+      <p id="err" class="err" hidden></p>
+    </section>
+
+    <section class="panel trending-panel" id="trending-panel" hidden>
+      <h2>Trending hashtags</h2>
+      <p class="hint small">
+        Aggregated from recent extension analyses logged to this server (same window as the table below).
+      </p>
+      <ul id="trending-list" class="trending-tags"></ul>
+    </section>
+
+    <div class="table-wrap">
+      <table id="tbl">
+        <thead>
+          <tr>
+            <th>Time</th>
+            <th>Title</th>
+            <th>URL</th>
+            <th>Tags</th>
+            <th>KWs</th>
+          </tr>
+        </thead>
+        <tbody id="body"></tbody>
+      </table>
+    </div>
+
+    <script type="module" src="/src/dashboard.ts"></script>
+  </body>
+</html>

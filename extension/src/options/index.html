@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Content Creator Helper — Options</title>
+    <link rel="stylesheet" href="./options.css" />
+  </head>
+  <body>
+    <h1>Content Creator Helper</h1>
+    <p class="lead">
+      Store your OpenAI key locally (BYOK) or route requests through the optional backend so keys stay on the
+      server for premium deployments.
+    </p>
+
+    <form id="form">
+      <fieldset>
+        <legend>OpenAI (BYOK)</legend>
+        <label>
+          API key
+          <input type="password" id="openaiApiKey" autocomplete="off" placeholder="OpenAI API key" />
+        </label>
+        <label>
+          Model
+          <input type="text" id="openaiModel" placeholder="gpt-4o-mini" />
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Backend (optional)</legend>
+        <label class="check">
+          <input type="checkbox" id="useBackend" />
+          Use backend proxy (no OpenAI key in extension)
+        </label>
+        <label>
+          Backend base URL
+          <input type="url" id="backendUrl" placeholder="http://localhost:3847" />
+        </label>
+        <label>
+          Backend bearer token (optional)
+          <input type="password" id="backendToken" autocomplete="off" />
+        </label>
+        <p class="hint">
+          For HTTPS backends not on localhost, click “Allow backend host” after saving so Chrome can reach your
+          API.
+        </p>
+        <button type="button" class="btn secondary" id="grant-host">Allow backend host</button>
+      </fieldset>
+
+      <fieldset>
+        <legend>Creator preferences</legend>
+        <label>
+          Platform preset
+          <select id="platformPreset">
+            <option value="generic">Generic (no channel rules)</option>
+            <option value="x">X (Twitter)</option>
+            <option value="linkedin">LinkedIn</option>
+            <option value="instagram">Instagram</option>
+          </select>
+        </label>
+        <p class="hint">Adjusts hashtag and tip style in the model prompt. Use with Brand voice for best results.</p>
+        <label>
+          Brand voice (optional)
+          <textarea id="brandVoice" rows="4" placeholder="Tone, audience, words to avoid…"></textarea>
+        </label>
+        <label>
+          Dashboard URL (premium analytics web app)
+          <input type="url" id="dashboardUrl" placeholder="http://localhost:3847/app/" />
+        </label>
+      </fieldset>
+
+      <p id="msg" class="msg" hidden></p>
+      <button type="submit" class="btn primary">Save</button>
+    </form>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

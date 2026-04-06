@@ -1,0 +1,27 @@
+node_modules/
+dist/
+__pycache__/
+*.py[cod]
+*.pyo
+*.local
+.DS_Store
+
+# All runtime + secrets stay inside repo under local/ (see local/README.md)
+local/**
+!local/README.md
+!local/.env.example
+
+# Legacy path (migrated to local/data/; safe to delete if empty)
+server/data/
+
+web/dist/
+extension/dist/
+
+# Secrets — never commit API keys or tokens
+.env
+.env.*
+!.env.example
+server/.env
+server/.env.*
+!server/.env.example
+*.env
